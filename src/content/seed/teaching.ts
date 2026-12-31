@@ -22,6 +22,7 @@
 import type { StaticImageData } from 'next/image'
 import nookalaPhoto from '@/assets/gurus/nookala.jpg'
 import bhasuriCover from '@/assets/books/bhasuri.jpg'
+import bhasuriTeluguCover from '@/assets/books/bhasuri-telugu.jpg'
 import swararagaCover from '@/assets/books/swararaga-kadambam.jpg'
 
 export interface LineageReference {
@@ -48,6 +49,12 @@ export interface ScholarlyWork {
    * Optional: a book without a cover renders as a finished text entry.
    */
   cover?: StaticImageData
+  /**
+   * Set false to list a book on the Gurus page only, not in the homepage's
+   * Gurus section. The owner asked for the Telugu Bhasuri on the Gurus page
+   * (2026-12-31); the homepage was not part of that request.
+   */
+  homepage?: boolean
 }
 
 export interface TeachingPrinciple {
@@ -85,6 +92,13 @@ export const scholarlyWorks: ScholarlyWork[] = [
     title: 'Bhasuri',
     note: 'By Dr. Suryanarayana Polaki. A beginner’s guide in English, 2015.',
     cover: bhasuriCover,
+  },
+  {
+    order: 3,
+    title: 'Bhasuri',
+    note: 'By Dr. Suryanarayana Polaki. In Telugu.',
+    cover: bhasuriTeluguCover,
+    homepage: false,
   },
 ]
 
