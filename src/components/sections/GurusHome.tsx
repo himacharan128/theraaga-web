@@ -11,11 +11,12 @@ import { getGurusIntro, getLineageReferences, getScholarlyWorks } from '@/data/c
  * specific Guru (see content/seed/teaching.ts).
  */
 export async function GurusHome() {
-  const [intro, lineage, works] = await Promise.all([
+  const [intro, lineage, allWorks] = await Promise.all([
     getGurusIntro(),
     getLineageReferences(),
     getScholarlyWorks(),
   ])
+  const works = allWorks.filter((w) => w.homepage !== false)
   const maestro = lineage.find((l) => l.photo) ?? lineage[0]
 
   return (

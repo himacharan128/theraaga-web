@@ -13,9 +13,11 @@ import type { ScholarlyWork } from '@/content/seed'
  */
 export function ScholarlyWorks({ works }: { works: ScholarlyWork[] }) {
   return (
-    <ul className="flex flex-wrap gap-x-[clamp(2rem,6vw,5rem)] gap-y-14">
+    // From lg the captions narrow to 12rem and the gap to 2.5rem, so three
+    // books stand on one shelf in the rail's column rather than one wrapping.
+    <ul className="flex flex-wrap gap-x-[clamp(2rem,6vw,5rem)] gap-y-14 lg:gap-x-10">
       {works.map((w, i) => (
-        <li key={w.order} className="reveal w-[9.375rem] sm:w-[14rem]" style={{ '--i': i } as CSSProperties}>
+        <li key={w.order} className="reveal w-[9.375rem] sm:w-[14rem] lg:w-[12rem]" style={{ '--i': i } as CSSProperties}>
           {/* Covers stand on a common baseline, like books on a shelf, so the
               titles beneath them line up whatever the scans' proportions. */}
           {w.cover ? (
