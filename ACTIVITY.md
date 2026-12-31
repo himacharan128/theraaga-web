@@ -15,6 +15,26 @@ Newest entry first.
 
 ---
 
+## 2026-12-31: Gurus page lists Bhasuri in Telugu
+
+- **Requested (Bhasuri):** add the Telugu *Bhasuri* to the Gurus page's books
+  section, which was left open in the Books page entry below.
+- **Decision:** the homepage's Gurus section reads the same `scholarlyWorks`
+  list, but the request was for the Gurus page only. A `homepage: false` flag
+  keeps the new book off the homepage. With three books the third wrapped
+  alone onto a second row, so from `lg` the captions narrow to 12rem and the
+  gap to 2.5rem, and the covers sit in one row. "Swararaga Kadambam" wraps to
+  two lines at that width. Fitting it on one line would leave almost no gap,
+  so the wrap was accepted.
+- **Verified:** `typecheck`, `lint`, `build` and `test:no-long-dashes` pass.
+  On localhost the books sit in one row at 1280 and 1536px and wrap two and
+  one at 1024 and 375px. Production: the Gurus page shows three books in one
+  row at 1280px, and the homepage still lists two.
+- **Shipped:** PR #34, merged as `3574781`, with the Vercel production deploy
+  confirmed.
+
+---
+
 ## 2026-12-31: Books page, request a copy on WhatsApp
 
 - **Requested (Bhasuri):** a place to sell the Gurus' books: the two on the
