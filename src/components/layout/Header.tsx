@@ -28,6 +28,7 @@ const NAV: { label: string; href: string; needs?: 'gallery' | 'journal' }[] = [
   { label: 'The Gurus', href: '/gurus' },
   { label: 'Learning', href: '/learning' },
   { label: 'Events', href: '/events' },
+  { label: 'Books', href: '/books' },
   { label: 'Journal', href: '/journal', needs: 'journal' },
   { label: 'Gallery', href: '/gallery', needs: 'gallery' },
   { label: 'Contact', href: '/contact' },

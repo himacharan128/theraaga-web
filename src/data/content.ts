@@ -95,6 +95,11 @@ export async function getScholarlyWorks() {
   return [...seed.scholarlyWorks].sort((a, b) => a.order - b.order)
 }
 
+/** The books on /books, in the order the client listed them. */
+export async function getBooks() {
+  return seed.books
+}
+
 export async function getGuruProfiles() {
   return seed.guruProfiles
 }

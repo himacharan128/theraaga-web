@@ -24,6 +24,8 @@ export {
   teachingPrinciples,
 } from './teaching'
 export { guruProfiles } from './gurus'
+export { books } from './books'
+export type { Book } from './books'
 export type { GuruProfile, GuruBook } from './gurus'
 export { story, vision, mission } from './about'
 export { eventKinds, journalTopics } from './sabha'

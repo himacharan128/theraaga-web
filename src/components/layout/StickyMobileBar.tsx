@@ -63,7 +63,9 @@ export function StickyMobileBar() {
     return () => io.disconnect()
   }, [pathname])
 
-  const show = past && !covered
+  // /books has its own dock for the visitor's book request; two docks stacked
+  // on one phone screen would compete for the same thumb.
+  const show = past && !covered && pathname !== '/books'
 
   return (
     <div

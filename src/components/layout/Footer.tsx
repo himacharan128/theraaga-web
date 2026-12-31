@@ -45,6 +45,7 @@ export async function Footer() {
         { label: 'About', href: '/about' },
         { label: 'The Gurus', href: '/gurus' },
         { label: 'Events', href: '/events' },
+        { label: 'Books', href: '/books' },
         { label: 'Journal', href: '/journal' },
         { label: 'Gallery', href: '/gallery' },
         { label: 'Contact', href: '/contact' },

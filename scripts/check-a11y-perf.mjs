@@ -70,9 +70,9 @@ const menuBtn = p.locator('button[aria-controls="mobile-nav"]')
 await menuBtn.click()
 check('mobile menu opens', (await p.locator('#mobile-nav').count()) === 1)
 const navLinks = await p.locator('#mobile-nav a').count()
-// Six, not eight: Gallery and Journal are left out of the nav until they have
+// Seven, not nine: Gallery and Journal are left out of the nav until they have
 // content (see Header's hasGallery / hasJournal). Raise this when they return.
-check('mobile nav has all 6 items', navLinks === 6, `${navLinks}`)
+check('mobile nav has all 7 items', navLinks === 7, `${navLinks}`)
 const smallTargets = await p.evaluate(() =>
   [...document.querySelectorAll('#mobile-nav a')].filter(
     (e) => e.getBoundingClientRect().height < 44,
@@ -227,7 +227,7 @@ const TARGET_ROUTES = [
   '/', '/about', '/contact', '/learning', '/gurus', '/events', '/gallery',
   '/journal', '/getting-started', '/online-classes',
   '/music-classes', '/music-classes/jubilee-hills', '/music-classes/hitech-city',
-  '/carnatic-music-classes/beginners', '/thank-you',
+  '/carnatic-music-classes/beginners', '/thank-you', '/books',
   '/privacy', '/terms', '/refund-policy', '/child-safeguarding',
 ]
 for (const route of TARGET_ROUTES) {
