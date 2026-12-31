@@ -15,6 +15,42 @@ Newest entry first.
 
 ---
 
+## 2026-12-31: Books page, request a copy on WhatsApp
+
+- **Requested (Bhasuri):** a place to sell the Gurus' books: the two on the
+  Gurus page plus *Bhasuri* in Telugu (cover photo supplied). The reader picks
+  books and quantities, then chooses to collect at Jubilee Hills (show the
+  location) or to have them delivered (name, phone, address, quantity). The
+  school is told on WhatsApp (8247558515). There is no payment; she asked for
+  the approach that fits the site best, not a full web store.
+- **Decision:** the request ends as a WhatsApp message to the school, written
+  out by the page and sent by the reader from their own WhatsApp. An automatic
+  notification through the Cloud API would have needed a new Meta-approved
+  template and would have meant storing every buyer's address on the server.
+  With this approach the school gets a normal chat with a notification and can
+  reply straight away about cost and timing. The trade-off: the order arrives
+  only if the reader taps Send, and the page says so. No prices and no
+  Product/Offer schema, per the standing rule. Delivery details are never
+  stored; localStorage keeps book ids and counts only.
+- **Built:** `/books` (`BookShelf`, `BookRequest`, `CopiesControl`,
+  `lib/book-request.ts`, `content/seed/books.ts`) and the Telugu cover at
+  `assets/books/bhasuri-telugu.jpg`. Books was added to the header, the footer
+  and the sitemap. The Gurus page links to it, and the trial dock steps aside
+  on `/books` for the request dock. Sends are counted as `whatsapp_click`
+  (`books_collect` or `books_delivery`).
+- **Verified:** `verify`, `lint` and `build` pass. `test:a11y` passes 111/111
+  on `next start`, with `/books` added and the nav count raised to 7.
+  `test:intro` passes 93/93. Both flows were clicked through on localhost,
+  with the message checked. Production: `/books` returns 200, the Gurus link
+  and the sitemap entry are present, and adding a book and choosing collect
+  work live. Send was not pressed on production.
+- **Shipped:** PR #32, merged as `127be4c`, with the Vercel production deploy
+  confirmed.
+- **Open:** the Gurus page's books section still lists two books; adding the
+  Telugu *Bhasuri* there is the owner's call.
+
+---
+
 ## 2026-11-16: Profile pages for Bharathi Polaki and Bhasuri Polaki
 
 - **Requested:** "We keep getting questions from new people" about who the
