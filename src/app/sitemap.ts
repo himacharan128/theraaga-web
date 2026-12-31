@@ -26,6 +26,7 @@ const ROUTES: Route[] = [
   ['/gurus/bhasuri-polaki', '2026-11-16', 0.7, 'monthly'],
   ['/about', '2026-10-09', 0.6, 'monthly'],
   ['/events', '2026-10-09', 0.6, 'monthly'],
+  ['/books', '2026-12-31', 0.6, 'monthly'],
   ['/journal', '2026-10-09', 0.5, 'monthly'],
   ['/gallery', '2026-10-09', 0.5, 'monthly'],
   ['/contact', '2026-10-03', 0.7, 'monthly'],

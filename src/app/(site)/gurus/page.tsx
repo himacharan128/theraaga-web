@@ -6,6 +6,7 @@ import { FinalCta } from '@/components/sections/FinalCta'
 import { GuruCards } from '@/components/sections/GuruCards'
 import { LineageCards } from '@/components/sections/LineageCards'
 import { ScholarlyWorks } from '@/components/sections/ScholarlyWorks'
+import { ButtonLink } from '@/components/ui/Button'
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema'
 import {
   getGuruProfiles,
@@ -152,6 +153,11 @@ export default async function GurusPage() {
         }
       >
         <ScholarlyWorks works={works} />
+        <p className="mt-12">
+          <ButtonLink href="/books" variant="ghost">
+            Request a copy
+          </ButtonLink>
+        </p>
       </Section>
 
       <FinalCta />
